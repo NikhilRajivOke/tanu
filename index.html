@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Valentine Quest 💘</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: "Poppins", Arial, sans-serif;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #333;
+        animation: gradientBG 15s ease infinite;
+      }
+
+      @keyframes gradientBG {
+        0% {
+          background: linear-gradient(135deg, #ffe6eb, #fff);
+        }
+        50% {
+          background: linear-gradient(135deg, #ffd1e0, #ffe6ff);
+        }
+        100% {
+          background: linear-gradient(135deg, #ffe6eb, #fff);
+        }
+      }
+
+      .card {
+        background: white;
+        border-radius: 20px;
+        padding: 28px 22px;
+        max-width: 420px;
+        width: 90%;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        text-align: center;
+        position: relative;
+      }
+
+      h1 {
+        color: #ff4d6d;
+        margin-bottom: 8px;
+      }
+      h2 {
+        margin-top: 12px;
+      }
+      p {
+        font-size: 15px;
+        line-height: 1.5;
+      }
+
+      button {
+        background: #ff4d6d;
+        border: none;
+        color: white;
+        padding: 14px 26px;
+        border-radius: 30px;
+        font-size: 16px;
+        cursor: pointer;
+        margin-top: 15px;
+        transition: transform 0.2s, background 0.2s;
+      }
+
+      button:hover {
+        background: #e63950;
+      }
+
+      #startBtn.wiggle {
+        animation: wiggle 0.3s infinite alternate;
+      }
+
+      @keyframes wiggle {
+        0% {
+          transform: rotate(-5deg);
+        }
+        100% {
+          transform: rotate(5deg);
+        }
+      }
+
+      .hidden {
+        display: none !important;
+      }
+      .section {
+        margin-top: 22px;
+        text-align: left;
+        opacity: 0;
+        transition: opacity 0.5s ease;
+      }
+      .section.show {
+        opacity: 1;
+      }
+      .section b {
+        display: block;
+        margin-bottom: 8px;
+      }
+      label {
+        display: block;
+        margin: 6px 0;
+        cursor: pointer;
+      }
+      textarea {
+        width: 100%;
+        border-radius: 10px;
+        padding: 6px;
+        resize: none;
+        font-family: inherit;
+        font-size: 14px;
+      }
+      .footer {
+        margin-top: 25px;
+        font-size: 14px;
+        opacity: 0.8;
+        text-align: center;
+      }
+      .hint {
+        font-size: 12px;
+        opacity: 0.6;
+        margin-top: 10px;
+      }
+
+      #confettiCanvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 9999;
+      }
+    </style>
+  </head>
+
+  <body>
+    <audio id="bgMusic" loop>
+      <source src="song.mp3" type="audio/mpeg" />
+      Your browser does not support audio.
+    </audio>
+
+    <canvas id="confettiCanvas"></canvas>
+
+    <div class="card">
+      <h1>Hey Cookie 🤍</h1>
+      <p>Across miles, time zones,<br />and everything in between…</p>
+
+      <h2>Will you be my Valentine this 7th, Cookie? 💘</h2>
+      <div
+        id="buttonContainer"
+        style="position: relative; height: 80px; margin-top: 10px"
+      >
+        <button
+          type="button"
+          id="startBtn"
+          style="position: absolute; left: 20%; top: 10px"
+        >
+          YES 💖
+        </button>
+        <button
+          type="button"
+          id="noBtn"
+          style="position: absolute; left: 50%; top: 10px"
+        >
+          NO 😢
+        </button>
+      </div>
+
+      <p class="hint">🎧 Best experienced with sound on, Cookie</p>
+
+      <form
+        id="valentineForm"
+        action="https://formspree.io/f/mrellzya"
+        method="POST"
+        class="hidden"
+      >
+        <!-- Question 1 -->
+        <div class="section" id="q1">
+          <b>🧩 Round 1 – Pick the vibes you like, Cookie 💖❄️☕</b>
+          <label
+            ><input type="checkbox" name="vibe" value="Cozy & calm 🌙" /> Cozy &
+            calm 🌙</label
+          >
+          <label
+            ><input type="checkbox" name="vibe" value="Cute & dressed up 👗" />
+            Cute & dressed up 👗</label
+          >
+          <label
+            ><input type="checkbox" name="vibe" value="Surprise me 😏🎁" />
+            Surprise me 😏🎁</label
+          >
+          <label
+            ><input
+              type="checkbox"
+              name="vibe"
+              value="Winter wonderland ❄️☃️"
+            />
+            Winter wonderland ❄️☃️</label
+          >
+          <label
+            ><input type="checkbox" name="vibe" value="Artsy & fun 🎨" /> Artsy
+            & fun 🎨</label
+          >
+          <label
+            ><input type="checkbox" name="vibe" value="Sweet & playful 🍫🍪" />
+            Sweet & playful 🍫🍪</label
+          >
+          <button type="button" onclick="nextQuestion(1)">Next ➡️</button>
+        </div>
+
+        <!-- Question 2 -->
+        <div class="section hidden" id="q2">
+          <b>🍽 Round 2 – Food mood Cookie 🍕🍰</b>
+          <label
+            ><input type="checkbox" name="food" value="Comfort food 🍲" />
+            Comfort food 🍲</label
+          >
+          <label
+            ><input type="checkbox" name="food" value="Fancy sit-down 🍽" />
+            Fancy sit-down 🍽</label
+          >
+          <label
+            ><input
+              type="checkbox"
+              name="food"
+              value="Desserts & coffee ☕🍩"
+            />
+            Desserts & coffee ☕🍩</label
+          >
+          <label
+            ><input type="checkbox" name="food" value="Street food vibes 🌮" />
+            Street food vibes 🌮</label
+          >
+          <button type="button" onclick="nextQuestion(2)">Next ➡️</button>
+        </div>
+
+        <!-- Question 3 -->
+        <div class="section hidden" id="q3">
+          <b>🕰 Round 3 – Energy check Cookie ⚡🛋</b>
+          <label
+            ><input
+              type="radio"
+              name="time"
+              value="Day date → chill night ☀️🌙"
+              required
+            />
+            Day date → chill night ☀️🌙</label
+          >
+          <label
+            ><input
+              type="radio"
+              name="time"
+              value="Slow start → fun evening 🌅🎉"
+            />
+            Slow start → fun evening 🌅🎉</label
+          >
+          <label
+            ><input type="radio" name="time" value="Go with the flow 🌊" /> Go
+            with the flow 🌊</label
+          >
+          <button type="button" onclick="nextQuestion(3)">Next ➡️</button>
+        </div>
+
+        <!-- Bonus question -->
+        <div class="section hidden" id="q4">
+          <b>🎁 Bonus Round Cookie 💖</b>
+          <textarea
+            name="bonus"
+            placeholder="One tiny thing that would make you feel extra loved, Cookie... ✨"
+            rows="2"
+          ></textarea>
+          <button type="submit" style="margin-top: 15px">Submit 💌</button>
+        </div>
+
+        <div class="footer hidden" id="thankYou">
+          Thanks for answering, Cookie! I can’t wait to celebrate <b>you</b> 🤍
+        </div>
+      </form>
+    </div>
+
+    <script>
+      const music = document.getElementById("bgMusic");
+      music.volume = 0.4;
+      music.play().catch(() => {
+        document.body.addEventListener("click", () => music.play(), {
+          once: true,
+        });
+      });
+
+      const noBtn = document.getElementById("noBtn");
+      const startBtn = document.getElementById("startBtn");
+
+      const confettiPieces = [];
+      const confettiCanvas = document.getElementById("confettiCanvas");
+      const ctx = confettiCanvas.getContext("2d");
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+
+      const shapes = ["🍪", "💖", "🌻", "🥟"];
+
+      function spawnConfetti(x, y, count = 15) {
+        for (let i = 0; i < count; i++) {
+          confettiPieces.push({
+            x: x,
+            y: y,
+            r: Math.random() * 20 + 5,
+            shape: shapes[Math.floor(Math.random() * shapes.length)],
+            speedX: (Math.random() - 0.5) * 5,
+            speedY: Math.random() * 5 + 1,
+          });
+        }
+      }
+
+      function drawConfetti() {
+        ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        confettiPieces.forEach((p, i) => {
+          ctx.font = `${p.r}px serif`;
+          ctx.fillText(p.shape, p.x, p.y);
+          p.x += p.speedX;
+          p.y += p.speedY;
+          if (p.y > confettiCanvas.height) {
+            confettiPieces.splice(i, 1);
+          }
+        });
+        requestAnimationFrame(drawConfetti);
+      }
+      drawConfetti();
+
+      // NO button runaway + confetti
+      noBtn.addEventListener("mouseenter", (e) => {
+        noBtn.textContent = "NO Cookie 😭";
+        const btnWidth = noBtn.offsetWidth;
+        const btnHeight = noBtn.offsetHeight;
+        const maxX = window.innerWidth - btnWidth;
+        const maxY = window.innerHeight - btnHeight;
+        const randomX = Math.floor(Math.random() * maxX);
+        const randomY = Math.floor(Math.random() * maxY);
+        noBtn.style.position = "fixed";
+        noBtn.style.left = randomX + "px";
+        noBtn.style.top = randomY + "px";
+        // Confetti explosion at button
+        const rect = noBtn.getBoundingClientRect();
+        spawnConfetti(
+          rect.left + rect.width / 2,
+          rect.top + rect.height / 2,
+          20
+        );
+      });
+      noBtn.addEventListener(
+        "mouseleave",
+        () => (noBtn.textContent = "NO Cookie 😢")
+      );
+
+      // YES button playful wiggle
+      const yesEmojis = ["💖", "🥰", "💘"];
+      startBtn.addEventListener("mouseenter", () => {
+        startBtn.classList.add("wiggle");
+        const randEmoji =
+          yesEmojis[Math.floor(Math.random() * yesEmojis.length)];
+        startBtn.textContent = `YES Cookie ${randEmoji}`;
+      });
+      startBtn.addEventListener("mouseleave", () => {
+        startBtn.classList.remove("wiggle");
+        startBtn.textContent = "YES Cookie 💖";
+      });
+
+      // Start game
+      startBtn.addEventListener("click", () => {
+        startBtn.style.display = "none";
+        document.getElementById("valentineForm").classList.remove("hidden");
+        document.getElementById("q1").classList.add("show");
+        spawnConfetti(window.innerWidth / 2, window.innerHeight / 2, 50); // celebration
+      });
+
+      // Next question fade
+      function nextQuestion(current) {
+        const next = document.getElementById("q" + (current + 1));
+        const curr = document.getElementById("q" + current);
+        curr.classList.remove("show");
+        setTimeout(() => {
+          curr.classList.add("hidden");
+          next.classList.remove("hidden");
+          setTimeout(() => next.classList.add("show"), 10);
+        }, 200);
+      }
+
+      // Show thank-you
+      document
+        .getElementById("valentineForm")
+        .addEventListener("submit", () => {
+          setTimeout(() => {
+            document.getElementById("valentineForm").classList.add("hidden");
+            document.getElementById("thankYou").classList.remove("hidden");
+            spawnConfetti(window.innerWidth / 2, window.innerHeight / 2, 60); // big celebration
+          }, 200);
+        });
+    </script>
+  </body>
+</html>
