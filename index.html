@@ -63,7 +63,6 @@
         margin-top: 15px;
         transition: transform 0.2s, background 0.2s;
       }
-
       button:hover {
         background: #e63950;
       }
@@ -71,7 +70,6 @@
       #startBtn.wiggle {
         animation: wiggle 0.3s infinite alternate;
       }
-
       @keyframes wiggle {
         0% {
           transform: rotate(-5deg);
@@ -291,12 +289,12 @@
       const noBtn = document.getElementById("noBtn");
       const startBtn = document.getElementById("startBtn");
 
-      const confettiPieces = [];
       const confettiCanvas = document.getElementById("confettiCanvas");
       const ctx = confettiCanvas.getContext("2d");
       confettiCanvas.width = window.innerWidth;
       confettiCanvas.height = window.innerHeight;
 
+      const confettiPieces = [];
       const shapes = ["🍪", "💖", "🌻", "🥟"];
 
       function spawnConfetti(x, y, count = 15) {
@@ -314,14 +312,16 @@
 
       function drawConfetti() {
         ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
-        confettiPieces.forEach((p, i) => {
+        confettiPieces.forEach((p) => {
           ctx.font = `${p.r}px serif`;
           ctx.fillText(p.shape, p.x, p.y);
           p.x += p.speedX;
           p.y += p.speedY;
-          if (p.y > confettiCanvas.height) {
-            confettiPieces.splice(i, 1);
-          }
+
+          // Wrap around the screen to persist confetti
+          if (p.y > confettiCanvas.height) p.y = 0;
+          if (p.x > confettiCanvas.width) p.x = 0;
+          if (p.x < 0) p.x = confettiCanvas.width;
         });
         requestAnimationFrame(drawConfetti);
       }
@@ -329,7 +329,7 @@
 
       // NO button runaway + confetti
       noBtn.addEventListener("mouseenter", (e) => {
-        noBtn.textContent = "NO Cookie 😭";
+        noBtn.textContent = "NO 😭";
         const btnWidth = noBtn.offsetWidth;
         const btnHeight = noBtn.offsetHeight;
         const maxX = window.innerWidth - btnWidth;
@@ -339,7 +339,8 @@
         noBtn.style.position = "fixed";
         noBtn.style.left = randomX + "px";
         noBtn.style.top = randomY + "px";
-        // Confetti explosion at button
+
+        // Spawn confetti at NO button
         const rect = noBtn.getBoundingClientRect();
         spawnConfetti(
           rect.left + rect.width / 2,
@@ -349,20 +350,20 @@
       });
       noBtn.addEventListener(
         "mouseleave",
-        () => (noBtn.textContent = "NO Cookie 😢")
+        () => (noBtn.textContent = "NO  😢")
       );
 
-      // YES button playful wiggle
+      // YES button wiggle + emoji
       const yesEmojis = ["💖", "🥰", "💘"];
       startBtn.addEventListener("mouseenter", () => {
         startBtn.classList.add("wiggle");
         const randEmoji =
           yesEmojis[Math.floor(Math.random() * yesEmojis.length)];
-        startBtn.textContent = `YES Cookie ${randEmoji}`;
+        startBtn.textContent = `YES ${randEmoji}`;
       });
       startBtn.addEventListener("mouseleave", () => {
         startBtn.classList.remove("wiggle");
-        startBtn.textContent = "YES Cookie 💖";
+        startBtn.textContent = "YES 💖";
       });
 
       // Start game
@@ -370,7 +371,9 @@
         startBtn.style.display = "none";
         document.getElementById("valentineForm").classList.remove("hidden");
         document.getElementById("q1").classList.add("show");
-        spawnConfetti(window.innerWidth / 2, window.innerHeight / 2, 50); // celebration
+
+        // Persistent confetti across form
+        spawnConfetti(window.innerWidth / 2, window.innerHeight / 2, 50);
       });
 
       // Next question fade
@@ -392,7 +395,7 @@
           setTimeout(() => {
             document.getElementById("valentineForm").classList.add("hidden");
             document.getElementById("thankYou").classList.remove("hidden");
-            spawnConfetti(window.innerWidth / 2, window.innerHeight / 2, 60); // big celebration
+            spawnConfetti(window.innerWidth / 2, window.innerHeight / 2, 60);
           }, 200);
         });
     </script>
